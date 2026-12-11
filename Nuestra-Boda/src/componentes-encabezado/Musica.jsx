@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Music2, Volume2, VolumeX, Sparkles } from "lucide-react";
@@ -16,6 +15,15 @@ const CONFIG = {
 };
 
 // ==========================================
+// PALETA DE COLORES
+// ==========================================
+
+// Azul marino:   #002D64
+// Azul intenso:  #006CBE
+// Azul brillante: #0F9EE8
+// Blanco:        #FFFFFF
+
+// ==========================================
 // COMPONENTE MÚSICA
 // ==========================================
 
@@ -30,13 +38,15 @@ const Musica = () => {
   // ==========================================
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = CONFIG.volumen;
+    const audio = audioRef.current;
+
+    if (audio) {
+      audio.volume = CONFIG.volumen;
     }
 
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
+      if (audio) {
+        audio.pause();
       }
     };
   }, []);
@@ -66,6 +76,10 @@ const Musica = () => {
   // ==========================================
 
   const continuarSinMusica = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+
     setReproduciendo(false);
     setMostrarVentana(false);
   };
@@ -79,7 +93,7 @@ const Musica = () => {
 
     if (!audio) return;
 
-    if (reproduciendo) {
+    if (!audio.paused) {
       audio.pause();
       setReproduciendo(false);
     } else {
@@ -88,6 +102,7 @@ const Musica = () => {
         setReproduciendo(true);
       } catch (error) {
         console.warn("No se pudo reproducir la música:", error);
+        setReproduciendo(false);
       }
     }
   };
@@ -98,7 +113,13 @@ const Musica = () => {
           AUDIO
       ====================================== */}
 
-      <audio ref={audioRef} loop preload="none">
+      <audio
+        ref={audioRef}
+        loop
+        preload="none"
+        onPlay={() => setReproduciendo(true)}
+        onPause={() => setReproduciendo(false)}
+      >
         <source src={CONFIG.cancion} type="audio/mpeg" />
       </audio>
 
@@ -122,12 +143,12 @@ const Musica = () => {
               items-center
               justify-center
               overflow-y-auto
-              bg-black/65
+              bg-[#002D64]/85
               px-5
               py-8
             "
           >
-            {/* TARJETA */}
+            {/* TARJETA PRINCIPAL */}
 
             <motion.div
               role="dialog"
@@ -163,12 +184,12 @@ const Musica = () => {
                 rounded-tr-[1rem]
                 rounded-bl-[1rem]
                 border
-                border-[#E7D7B1]
-                bg-[#F7F4ED]
+                border-[#006CBE]
+                bg-white
                 px-7
                 py-12
                 text-center
-                shadow-[0_20px_60px_rgba(0,0,0,0.22)]
+                shadow-[0_20px_60px_rgba(0,45,100,0.25)]
                 sm:px-10
                 sm:py-14
               "
@@ -185,7 +206,7 @@ const Musica = () => {
                   rounded-tr-[0.7rem]
                   rounded-bl-[0.7rem]
                   border
-                  border-[#B89B5E]/40
+                  border-[#006CBE]
                 "
               />
 
@@ -202,15 +223,15 @@ const Musica = () => {
                     gap-4
                   "
                 >
-                  <span className="h-px w-10 bg-[#B89B5E]" />
+                  <span className="h-px w-10 bg-[#006CBE]" />
 
                   <Sparkles
                     size={19}
                     strokeWidth={1.2}
-                    className="text-[#B89B5E]"
+                    className="text-[#006CBE]"
                   />
 
-                  <span className="h-px w-10 bg-[#B89B5E]" />
+                  <span className="h-px w-10 bg-[#006CBE]" />
                 </div>
 
                 {/* ÍCONO MUSICAL */}
@@ -234,9 +255,9 @@ const Musica = () => {
                     justify-center
                     rounded-full
                     border
-                    border-[#B89B5E]
+                    border-[#006CBE]
                     bg-white
-                    text-[#B89B5E]
+                    text-[#002D64]
                   "
                 >
                   <Music2
@@ -254,7 +275,7 @@ const Musica = () => {
                     font-semibold
                     uppercase
                     tracking-[0.3em]
-                    text-[#B89B5E]
+                    text-[#006CBE]
                     sm:text-xs
                   "
                 >
@@ -270,7 +291,7 @@ const Musica = () => {
                     text-3xl
                     font-normal
                     leading-tight
-                    text-[#29241E]
+                    text-[#002D64]
                     sm:text-4xl
                   "
                 >
@@ -285,7 +306,7 @@ const Musica = () => {
                     my-7
                     h-px
                     w-20
-                    bg-[#B89B5E]
+                    bg-[#0F9EE8]
                   "
                 />
 
@@ -298,7 +319,7 @@ const Musica = () => {
                     font-playfair
                     text-sm
                     leading-[1.9]
-                    text-[#5B544A]
+                    text-[#002D64]
                     sm:text-base
                   "
                 >
@@ -310,7 +331,7 @@ const Musica = () => {
                     mt-5
                     text-sm
                     italic
-                    text-[#8A754C]
+                    text-[#006CBE]
                   "
                 >
                   ¿Deseas escucharla?
@@ -340,7 +361,7 @@ const Musica = () => {
                       justify-center
                       gap-3
                       rounded-full
-                      bg-[#B89B5E]
+                      bg-[#002D64]
                       px-6
                       py-4
                       text-sm
@@ -348,10 +369,11 @@ const Musica = () => {
                       tracking-wide
                       text-white
                       transition-colors
-                      hover:bg-[#A58A50]
+                      hover:bg-[#006CBE]
                     "
                   >
                     <Volume2 size={19} />
+
                     Sí, escuchar música
                   </motion.button>
 
@@ -370,19 +392,21 @@ const Musica = () => {
                       gap-3
                       rounded-full
                       border
-                      border-[#B89B5E]/60
+                      border-[#006CBE]
                       bg-white
                       px-6
                       py-4
                       text-sm
                       font-medium
                       tracking-wide
-                      text-[#7B6744]
+                      text-[#002D64]
                       transition-colors
-                      hover:bg-[#F0E8D9]
+                      hover:bg-[#006CBE]
+                      hover:text-white
                     "
                   >
                     <VolumeX size={19} />
+
                     Continuar sin música
                   </motion.button>
                 </div>
@@ -398,13 +422,13 @@ const Musica = () => {
                     gap-4
                   "
                 >
-                  <span className="h-px w-10 bg-[#B89B5E]/60" />
+                  <span className="h-px w-10 bg-[#006CBE]" />
 
-                  <span className="text-[#B89B5E]">
+                  <span className="text-[#0F9EE8]">
                     ✦
                   </span>
 
-                  <span className="h-px w-10 bg-[#B89B5E]/60" />
+                  <span className="h-px w-10 bg-[#006CBE]" />
                 </div>
               </div>
             </motion.div>
@@ -445,12 +469,12 @@ const Musica = () => {
             justify-center
             rounded-full
             border-2
-            border-[#E7D7B1]
-            bg-[#B89B5E]
+            border-white
+            bg-[#002D64]
             text-white
-            shadow-[0_8px_25px_rgba(0,0,0,0.18)]
+            shadow-[0_8px_25px_rgba(0,45,100,0.25)]
             transition-colors
-            hover:bg-[#A58A50]
+            hover:bg-[#006CBE]
             sm:bottom-8
             sm:right-8
           "

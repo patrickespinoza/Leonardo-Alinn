@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -15,31 +14,49 @@ import {
 // ==========================================
 
 // FECHA DE LA CELEBRACIÓN
+
 const fechaCelebracion = {
-  dia: "Jueves",
-  fecha: "11",
-  mesAnio: "Junio 2026",
+  dia: "Sábado",
+  fecha: "26",
+  mesAnio: "Diciembre 2026",
 };
 
 // CEREMONIA
+
 const ceremonia = {
   titulo: "Ceremonia",
-  hora: "4:30 PM",
-  lugar: "Salón Event Center",
-  direccion: "Puebla, Puebla",
-  ubicacion: "https://maps.app.goo.gl/TsSDUBKAractwi8F8",
+  hora: "11:00 hrs",
+
+  lugar: "",
+  direccion: "",
+
+  ubicacion: "https://maps.app.goo.gl/3pYc68TZKJ8nYazV7",
+
   icono: Church,
 };
 
 // RECEPCIÓN
+
 const recepcion = {
   titulo: "Recepción",
-  hora: "8:00 PM",
-  lugar: "Jardín Magnolia",
-  direccion: "Atlixco, Puebla",
-  ubicacion: "https://maps.app.goo.gl/TsSDUBKAractwi8F8",
+  hora: "13:00 hrs",
+
+  lugar: "",
+  direccion: "",
+
+  ubicacion: "https://maps.app.goo.gl/EQjMe4gb7Hx1sLXX9",
+
   icono: Wine,
 };
+
+// ==========================================
+// PALETA DE COLORES
+// ==========================================
+
+// Azul marino:    #002D64
+// Azul intenso:   #006CBE
+// Azul brillante: #0F9EE8
+// Blanco:         #FFFFFF
 
 // ==========================================
 // ANIMACIONES
@@ -50,18 +67,20 @@ const fadeUp = {
     opacity: 0,
     y: 35,
   },
+
   visible: {
     opacity: 1,
     y: 0,
+
     transition: {
-      duration: 0.8,
+      duration: 0.9,
       ease: [0.22, 1, 0.36, 1],
     },
   },
 };
 
 // ==========================================
-// TARJETA REUTILIZABLE
+// TARJETA REUTILIZABLE DEL EVENTO
 // ==========================================
 
 const TarjetaEvento = ({
@@ -78,133 +97,255 @@ const TarjetaEvento = ({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
-      whileHover={{ y: -5 }}
       className="
         relative
-        w-full max-w-xl
-        bg-[#F7F4ED]
-        border border-[#D8CFBF]
+        flex
+        h-full
+        w-full
+        max-w-xl
+        flex-col
+        overflow-hidden
         rounded-tl-[4rem]
         rounded-br-[4rem]
         rounded-tr-[1rem]
         rounded-bl-[1rem]
-        shadow-[0_20px_60px_rgba(0,0,0,0.18)]
-        px-7 py-12
-        sm:px-12 sm:py-14
-        overflow-hidden
+        border
+        border-[#006CBE]
+        bg-white
+        px-7
+        py-14
+        sm:px-12
+        sm:py-16
       "
     >
-      {/* DETALLE DECORATIVO SUPERIOR */}
-      <div
-        className="
-          absolute top-0 left-1/2
-          -translate-x-1/2
-          w-32 h-[3px]
-          bg-[#B89B5E]
-        "
-      />
+      {/* ======================================
+          MARCO DECORATIVO INTERIOR
+      ====================================== */}
 
-      {/* DECORACIÓN DE FONDO */}
       <div
         className="
-          absolute -top-16 -right-16
-          w-48 h-48
-          rounded-full
-          border border-[#B89B5E]/15
           pointer-events-none
+          absolute
+          inset-3
+          rounded-tl-[3.4rem]
+          rounded-br-[3.4rem]
+          rounded-tr-[0.7rem]
+          rounded-bl-[0.7rem]
+          border
+          border-[#006CBE]
         "
       />
 
       <div
         className="
-          absolute -top-9 -right-9
-          w-32 h-32
-          rounded-full
-          border border-[#B89B5E]/15
-          pointer-events-none
+          relative
+          z-10
+          flex
+          h-full
+          flex-1
+          flex-col
+          items-center
+          text-center
         "
-      />
+      >
 
-      <div className="relative z-10 flex flex-col items-center text-center">
+        {/* ====================================
+            ICONO PRINCIPAL
+        ==================================== */}
 
-        {/* ICONO PRINCIPAL */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
           className="
-            w-20 h-20
+            mb-7
+            flex
+            h-20
+            w-20
+            shrink-0
+            items-center
+            justify-center
             rounded-full
-            border border-[#B89B5E]/40
-            bg-[#5E6650]/5
-            flex items-center justify-center
-            mb-6
+            border
+            border-[#006CBE]
+            bg-white
           "
         >
           <Icono
             size={36}
-            strokeWidth={1.3}
-            className="text-[#B89B5E]"
+            strokeWidth={1.2}
+            className="text-[#002D64]"
           />
-        </div>
+        </motion.div>
 
-        {/* TÍTULO */}
+        {/* ====================================
+            TÍTULO
+        ==================================== */}
+
         <h2
           className="
-            text-3xl sm:text-4xl
             font-playfair
-            text-[#343A2D]
+            text-3xl
+            font-normal
             tracking-wide
+            text-[#002D64]
+            sm:text-4xl
           "
         >
           {titulo}
         </h2>
 
-        <div className="flex items-center gap-3 mt-6 mb-9">
-          <div className="w-12 h-[1px] bg-[#B89B5E]/70" />
-          <div className="w-2 h-2 rotate-45 border border-[#B89B5E]" />
-          <div className="w-12 h-[1px] bg-[#B89B5E]/70" />
-        </div>
+        {/* ====================================
+            DIVISOR DECORATIVO
+        ==================================== */}
 
-        {/* HORA */}
-        <div className="flex flex-col items-center">
-          <Clock3
-            size={21}
-            strokeWidth={1.5}
-            className="text-[#B89B5E] mb-3"
+        <div className="mb-9 mt-6 flex items-center gap-3">
+
+          <div className="h-px w-12 bg-[#006CBE]" />
+
+          <div
+            className="
+              h-2
+              w-2
+              rotate-45
+              border
+              border-[#0F9EE8]
+            "
           />
 
-          <p className="uppercase tracking-[0.3em] text-xs font-semibold text-[#8C774D]">
+          <div className="h-px w-12 bg-[#006CBE]" />
+
+        </div>
+
+        {/* ====================================
+            HORA DEL EVENTO
+        ==================================== */}
+
+        <div className="flex flex-col items-center">
+
+          <Clock3
+            size={25}
+            strokeWidth={1.4}
+            className="mb-4 text-[#006CBE]"
+          />
+
+          <p
+            className="
+              text-[11px]
+              font-semibold
+              uppercase
+              tracking-[0.25em]
+              text-[#006CBE]
+              sm:text-xs
+            "
+          >
             Hora del evento
           </p>
 
-          <p className="text-2xl sm:text-3xl font-playfair text-[#343A2D] mt-3">
+          <p
+            className="
+              mt-4
+              font-playfair
+              text-3xl
+              text-[#002D64]
+              sm:text-4xl
+            "
+          >
             {hora}
           </p>
+
         </div>
 
-        {/* SEPARADOR */}
-        <div className="w-16 h-[1px] bg-[#D8CFBF] my-9" />
+        {/* ====================================
+            SEPARADOR
+        ==================================== */}
 
-        {/* LUGAR */}
-        <div className="flex flex-col items-center">
+        <div className="my-9 h-px w-16 bg-[#006CBE]" />
+
+        {/* ====================================
+            UBICACIÓN DEL EVENTO
+        ==================================== */}
+
+        <div className="flex flex-1 flex-col items-center">
+
           <MapPin
-            size={22}
-            strokeWidth={1.5}
-            className="text-[#B89B5E] mb-3"
+            size={26}
+            strokeWidth={1.4}
+            className="mb-4 text-[#006CBE]"
           />
 
-          <p className="uppercase tracking-[0.3em] text-xs font-semibold text-[#8C774D]">
-            Lugar
+          <p
+            className="
+              text-[11px]
+              font-semibold
+              uppercase
+              tracking-[0.25em]
+              text-[#006CBE]
+              sm:text-xs
+            "
+          >
+            Ubicación
           </p>
 
-          <h3 className="text-2xl sm:text-3xl font-playfair text-[#343A2D] mt-3">
-            {lugar}
-          </h3>
+          {/* NOMBRE DEL LUGAR */}
 
-          <p className="text-[#5E6650]/80 mt-4 leading-relaxed text-sm sm:text-base max-w-sm">
-            {direccion}
-          </p>
+          {lugar && (
+            <h3
+              className="
+                mt-4
+                font-playfair
+                text-2xl
+                text-[#002D64]
+                sm:text-3xl
+              "
+            >
+              {lugar}
+            </h3>
+          )}
+
+          {/* DIRECCIÓN */}
+
+          {direccion && (
+            <p
+              className="
+                mt-4
+                max-w-sm
+                text-sm
+                leading-relaxed
+                text-[#002D64]
+                sm:text-base
+              "
+            >
+              {direccion}
+            </p>
+          )}
+
+          {/* TEXTO CUANDO NO HAY DIRECCIÓN */}
+
+          {!lugar && !direccion && (
+            <p
+              className="
+                mt-4
+                max-w-xs
+                font-playfair
+                text-base
+                leading-relaxed
+                text-[#002D64]
+                sm:text-lg
+              "
+            >
+              Consulta cómo llegar a nuestra{" "}
+              {titulo.toLowerCase()}.
+            </p>
+          )}
+
         </div>
 
-        {/* BOTÓN GOOGLE MAPS */}
+        {/* ====================================
+            BOTÓN GOOGLE MAPS
+        ==================================== */}
+
         <motion.a
           href={ubicacion}
           target="_blank"
@@ -213,38 +354,62 @@ const TarjetaEvento = ({
           whileTap={{ scale: 0.97 }}
           className="
             group
-            mt-10
-            inline-flex items-center justify-center gap-3
-            bg-[#5E6650]
-            hover:bg-[#4B5340]
-            text-white
-            px-8 py-4
+            mt-9
+            inline-flex
+            w-full
+            max-w-xs
+            items-center
+            justify-center
+            gap-3
             rounded-full
-            shadow-[0_8px_25px_rgba(94,102,80,0.25)]
-            transition-colors duration-300
-            text-sm font-medium tracking-wide
+            bg-[#002D64]
+            px-6
+            py-4
+            text-sm
+            font-medium
+            tracking-wide
+            text-white
+            transition-colors
+            duration-300
+            hover:bg-[#006CBE]
           "
         >
-          <MapPin size={18} strokeWidth={1.7} />
+          <MapPin
+            size={19}
+            strokeWidth={1.6}
+          />
 
           Ver ubicación
 
           <ArrowUpRight
             size={17}
-            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            className="
+              transition-transform
+              duration-300
+              group-hover:-translate-y-1
+              group-hover:translate-x-1
+            "
           />
-        </motion.a>
-      </div>
 
-      {/* DETALLE DECORATIVO INFERIOR */}
-      <div
-        className="
-          absolute bottom-0 left-1/2
-          -translate-x-1/2
-          w-32 h-[3px]
-          bg-[#B89B5E]
-        "
-      />
+        </motion.a>
+
+        {/* ====================================
+            ORNAMENTO INFERIOR
+        ==================================== */}
+
+        <div className="mt-10 flex items-center justify-center gap-4">
+
+          <span className="h-px w-10 bg-[#006CBE]" />
+
+          <span className="text-lg text-[#0F9EE8]">
+            ✦
+          </span>
+
+          <span className="h-px w-10 bg-[#006CBE]" />
+
+        </div>
+
+      </div>
     </motion.article>
   );
 };
@@ -259,119 +424,284 @@ const Celebracion = () => {
       className="
         relative
         w-full
-        bg-[#5E6650]
-        py-20 sm:py-28
-        px-5 sm:px-8
         overflow-hidden
+        bg-[#002D64]
+        px-5
+        py-20
+        sm:px-8
+        sm:py-28
       "
     >
-      {/* DECORACIÓN DE FONDO */}
+      {/* ======================================
+          DECORACIONES DE FONDO
+      ====================================== */}
+
       <div
         className="
-          absolute top-20 -left-32
-          w-80 h-80
-          rounded-full
-          border border-[#E7D7B1]/10
           pointer-events-none
+          absolute
+          -left-40
+          top-20
+          h-80
+          w-80
+          rounded-full
+          border
+          border-[#006CBE]
         "
       />
 
       <div
         className="
-          absolute bottom-20 -right-32
-          w-80 h-80
-          rounded-full
-          border border-[#E7D7B1]/10
           pointer-events-none
+          absolute
+          -left-28
+          top-32
+          h-56
+          w-56
+          rounded-full
+          border
+          border-[#006CBE]
         "
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -right-40
+          bottom-20
+          h-80
+          w-80
+          rounded-full
+          border
+          border-[#006CBE]
+        "
+      />
 
-        {/* ENCABEZADO */}
+      <div
+        className="
+          pointer-events-none
+          absolute
+          -right-28
+          bottom-32
+          h-56
+          w-56
+          rounded-full
+          border
+          border-[#006CBE]
+        "
+      />
+
+      {/* ======================================
+          CONTENEDOR PRINCIPAL
+      ====================================== */}
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+
+        {/* ====================================
+            ENCABEZADO
+        ==================================== */}
+
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-14 text-center"
         >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-10 h-[1px] bg-[#E7D7B1]/60" />
+          {/* ORNAMENTO SUPERIOR */}
+
+          <div className="mb-7 flex items-center justify-center gap-4">
+
+            <span className="h-px w-12 bg-white" />
 
             <CalendarDays
-              size={19}
-              strokeWidth={1.4}
-              className="text-[#E7D7B1]"
+              size={23}
+              strokeWidth={1.3}
+              className="text-white"
             />
 
-            <div className="w-10 h-[1px] bg-[#E7D7B1]/60" />
+            <span className="h-px w-12 bg-white" />
+
           </div>
 
-          <p className="uppercase tracking-[0.4em] text-[#E7D7B1] text-xs sm:text-sm font-semibold">
+          {/* TEXTO SUPERIOR */}
+
+          <p
+            className="
+              text-[11px]
+              font-semibold
+              uppercase
+              tracking-[0.3em]
+              text-white
+              sm:text-sm
+            "
+          >
             Nuestra celebración
           </p>
 
-          <h2 className="text-4xl sm:text-5xl font-playfair text-[#F7F4ED] mt-5">
+          {/* TÍTULO PRINCIPAL */}
+
+          <h2
+            className="
+              mt-6
+              font-playfair
+              text-4xl
+              font-normal
+              leading-tight
+              text-white
+              sm:text-5xl
+              md:text-6xl
+            "
+          >
             Un día inolvidable
           </h2>
 
-          {/* FECHA */}
+          {/* ==================================
+              FECHA DE LA BODA
+          ================================== */}
+
           <div className="mt-12 flex flex-col items-center">
 
-            <p className="text-[#E7D7B1] tracking-[0.35em] uppercase text-sm sm:text-base font-semibold">
+            {/* DÍA DE LA SEMANA */}
+
+            <p
+              className="
+                text-sm
+                font-medium
+                uppercase
+                tracking-[0.35em]
+                text-white
+                sm:text-base
+              "
+            >
               {fechaCelebracion.dia}
             </p>
 
-            <h3
+            {/* NÚMERO DEL DÍA */}
+
+            <motion.h3
+              initial={{ opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1 }}
+              viewport={{ once: true }}
               className="
-                text-7xl sm:text-8xl md:text-9xl
-                font-playfair
-                text-[#F7F4ED]
-                leading-none
                 mt-4
-                drop-shadow-lg
+                font-playfair
+                text-[7rem]
+                font-normal
+                leading-none
+                text-white
+                sm:text-[9rem]
+                md:text-[10rem]
               "
             >
               {fechaCelebracion.fecha}
-            </h3>
+            </motion.h3>
 
-            <p className="text-[#E7D7B1] text-xl sm:text-2xl tracking-[0.2em] mt-5">
+            {/* MES Y AÑO */}
+
+            <p
+              className="
+                mt-5
+                font-playfair
+                text-xl
+                tracking-[0.15em]
+                text-white
+                sm:text-2xl
+                md:text-3xl
+              "
+            >
               {fechaCelebracion.mesAnio}
             </p>
+
+            {/* DIVISOR */}
+
+            <div className="mt-7 h-px w-20 bg-[#0F9EE8]" />
 
           </div>
         </motion.div>
 
-        {/* TARJETAS */}
+        {/* ====================================
+            TARJETAS CEREMONIA Y RECEPCIÓN
+        ==================================== */}
+
         <div
           className="
-            grid grid-cols-1 lg:grid-cols-2
-            gap-10 lg:gap-8
+            mx-auto
+            grid
+            w-full
+            max-w-5xl
+            grid-cols-1
             items-stretch
             justify-items-center
+            gap-8
+            lg:grid-cols-2
+            lg:gap-10
           "
         >
+
+          {/* CEREMONIA */}
+
           <TarjetaEvento {...ceremonia} />
+
+          {/* RECEPCIÓN */}
+
           <TarjetaEvento {...recepcion} />
+
         </div>
 
-        {/* MENSAJE FINAL */}
+        {/* ====================================
+            MENSAJE FINAL
+        ==================================== */}
+
         <motion.p
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           className="
+            mx-auto
+            mt-14
+            max-w-lg
             text-center
-            text-[#E7D7B1]
-            font-playfair italic
-            text-lg sm:text-xl
-            mt-16
+            font-playfair
+            text-lg
+            italic
+            leading-relaxed
+            text-white
+            sm:text-xl
           "
         >
           Cada momento será más especial con tu presencia.
         </motion.p>
+
+        {/* ====================================
+            ORNAMENTO FINAL
+        ==================================== */}
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="
+            mt-8
+            flex
+            items-center
+            justify-center
+            gap-4
+          "
+        >
+          <span className="h-px w-12 bg-white" />
+
+          <span className="text-lg text-[#0F9EE8]">
+            ✦
+          </span>
+
+          <span className="h-px w-12 bg-white" />
+
+        </motion.div>
 
       </div>
     </section>
