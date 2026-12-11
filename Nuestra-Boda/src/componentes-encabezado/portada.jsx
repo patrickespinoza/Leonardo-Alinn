@@ -14,7 +14,7 @@ const CONFIG = {
   // 11:00 AM - Horario del centro de México
   fechaEvento: "2026-12-26T11:00:00-06:00",
 
-  imagen: "/portada.png",
+  imagen: "/vista.jpg",
 
   // Posición de la fotografía
   posicionMobile: "50% 50%",
